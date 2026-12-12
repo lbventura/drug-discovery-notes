@@ -25,7 +25,7 @@ Deep learning models as AlphaFold2 have transformed protein structures from rare
 
 **Traditional structure-based approaches** such as molecular docking and dynamics simulations often **rely** on **rigid** or **pre-selected conformations**, limiting their flexibility, scalability and accuracy.
 
-OTOH, **sequence-based learning frameworks** (e.g, compound-protein interaction prediction) l**ack spatial resolution** and **fail** to **capture** the **geometric** and **physicochemical** complexity of **binding interactions**.
+OTOH, **sequence-based learning frameworks** (e.g, compound-protein interaction prediction) **lack spatial resolution** and **fail** to **capture** the **geometric** and **physicochemical** complexity of **binding interactions**.
 
 Bridging this gap requires a new generation of structure-aware deep learning models capable of explicitly encoding and leveraging protein structural features across scales and modalities.
 

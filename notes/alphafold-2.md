@@ -21,7 +21,7 @@ The AlphaFold network directly predicts the 3D coordinates of all heavy atoms fo
 The network comprises of two main stages:
 
 1. Trunk processes the inputs through repeated layers of a NN block (the Evoformer) to produce a N_seq x N_res (number sequences and number of residues) that represents a processed MSA and a N_res x N_res array that represents residue pairs. The Evoformer block contains a number of attention-based and non-attention-based components. The key innovation in the Evoformer block is the new mechanism to exchange information within the MSA and pair representations that enable direct reasoning about the spatial and evolutionary relationships.
-2. This is followed by a structure module. This introduces an explicit 3D structure in the form of a rotation and translation for each residue in the protein (**global rigid body frame**s: AlphaFold treats each single amino acid residue as an independent disconnected rigid body, with the spatial pose of each residue i defined by a local coordinate system centered on the Alpha Carbon. To place this resides in 3D space, each is assigned a transformation T_i relative to a global reference frame. This transformation then belongs to the Special Euclidean group SE(3), composed of a 3x3 rotation matrix and a 3D translation vector). The key innovations in this section of the network including: breaking the chain structure to allow simultaneous local refinement of all parts, an **equivariant transformer** to allow the network to reason about the unrepresented side-chain atoms, a **loss term** that places substantial weight on the orientational correctness of the residues.
+2. This is followed by a structure module. This introduces an explicit 3D structure in the form of a rotation and translation for each residue in the protein (**global rigid body frames**: AlphaFold treats each single amino acid residue as an independent disconnected rigid body, with the spatial pose of each residue i defined by a local coordinate system centered on the Alpha Carbon. To place this resides in 3D space, each is assigned a transformation T_i relative to a global reference frame. This transformation then belongs to the Special Euclidean group SE(3), composed of a 3x3 rotation matrix and a 3D translation vector). The key innovations in this section of the network including: breaking the chain structure to allow simultaneous local refinement of all parts, an **equivariant transformer** to allow the network to reason about the unrepresented side-chain atoms, a **loss term** that places substantial weight on the orientational correctness of the residues.
 
 ## Evoformer
 
@@ -48,7 +48,7 @@ Follows the Evoformer and is composed by an Invariant Point Attention (geometry 
 1. Predict relative rotations and translations, to generate the positions of the backbone frames
 2. Predict the chi angles and compute all atom positions (with the input of 1)
 
-The 3D backbone structure is represented as N_res i**ndependent rotations and translations**, each with respect to the global frame (residue gas; the name comes from the residues being independent and centered at 0). 
+The 3D backbone structure is represented as N_res **independent rotations and translations**, each with respect to the global frame (residue gas; the name comes from the residues being independent and centered at 0).
 
 The rotations and translations prioritize the orientation of the protein backbone so that the location of the side chain of each residue is highly constrained within that frame.
 
