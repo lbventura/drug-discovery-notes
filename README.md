@@ -1,5 +1,5 @@
 # drug-discovery-notes
-A collection of notes on drug discovery online courses.
+A collection of notes on drug discovery online courses and papers.
 
 ## Set up a development environment
 
