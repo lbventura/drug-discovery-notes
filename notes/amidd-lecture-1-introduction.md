@@ -147,7 +147,7 @@ Native GLP-1 is an incretin hormon secreted by the L-cells of the intestines imm
 - Attaches a C16 fatty acid (palmitic acid) to P 26 via a simple glutamic acid spacer
 - The C16 chain allows it to reversibly bind to human serum albumin (HSA) in the blood, slowing renal clearance and extending its half-life from 2 min to 13h. 
 
-**Semaglutide** has 94% sequence homology to native GLP-1, introducing t**wo upgrades**:
+**Semaglutide** has 94% sequence homology to native GLP-1, introducing **two upgrades**:
 - Enzymatic immunity (Aib8): at P 8, semaglutide substitutes alanine with alpha-aminoisobutyric acid (Aib). **Aib creates steric hindrance**, thereby **physically blocking the DPP-5 enzyme from docking** and cleaving the peptide's N-terminus.
 - C18 Diacid & PEG Spacer: Semaglutide replaces the C16 chain with a longer C18 fatty diacid, attached via a complex hydrophilic PEG spacer. This creates a strong non-covalent bond with albumin.
 
