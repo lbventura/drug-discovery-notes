@@ -40,14 +40,45 @@ In test1, the model tried to explore interactions in a lipophilic subpocket of H
 
 It also tried to explore substitutions on the pyrimidine/quinazoline rings to further grow the ligand. Since this is a solvent-exposed domain, $\text{NH}_2$ groups are favored and lead to better interaction patterns.
 
+## Related Works
+
+Denoising Diffusion Probabilistic Models (DDPMs) learn a reverse process to transform noise into data samples, while score-based models formulate generation via reverse-time stochastic differential equations (SDEs) or their probability-flow ODE counterparts.
+
+Flow matching directly regresses the velocity field along a prescribed probability path to train continuous normalizing flows. Stochastic intepolant theory then offers a unified perspective of diffusion and flow models.
+
+One important subfield of AI-driven structure-based drug design (SBDD) is pocket-conditional, structure-aware ligand design. Models like DiffSBDDD and TargetDiff have demonstrated that SE(3)-equivariant diffusion models can generate ligands directly within protein prockets.
+
+Practical lead optimization requires flexible navigation between the de novo and fragment-based strategies, as fragment growing or scaffold hopping under interaction constraints. Most current frameworks do not address this adequately. Furthermore, most models do not incorporate the geometric constraints imposed by protein pockets.
+
+Expecting universal generalization without adaptation is unrealistic; instead, models should function as dynamic companions that continuously refine their understanding of project-specific SARs through sustained interaction with incoming data. 
+
+Techniques as multi-objective guidance via inference-time importance samplign can steer generation towards pre-specified desired properties. Larger distribution mismatches or activity cliffs can be addressed through direct preference alignment when suitable data is available.
+
+### Molecule generation
+
+Symmetry-aware models demonstrated that enforcing E(3) symmetries and conditioning signals can substantially improve the validity and controllability of generated 3D structures.
+
+### Fragment-based drug discovery
+
+Motivates models that start from fragments and perform growth, linking or merging under pocket constraints.
+
+### Binding affinity prediction
+
+Estimating the change in free energy upon binding $\Delta G_{\text{bind}}$ accurately remains a cornerstone of structure-enabled small-molecule discovery. Binding affinity is relevant for all stages of drug discovery:
+
+- hit identification, where the goal is to find tight and selective binders,
+- hit-to-lead and lead optimization, where potency must be balanced with absorption, distribution, metabolism, excretion, safety, toxicity and efficacy,
+
+
 ## Questions
 
 - What is the Murcko scaffold?
 - What is a tautomeric state?
 - What is a GNINA score?
 - What is topological polar surface area (TPSA)?
-- Is there no overfitting of the project data in FLOWR.ROOT (LoRA) if the distributions appear very similar (Sup Fig 8.)?
+- Is there no overfitting of the project data in FLOWR.ROOT (LoRA) if the distributions appear very similar (Sup Fig. 8)?
 - Why are $\text{NH}_2$ groups favored in a solvent exposed domain?
+- Was the binder in panel e (Sup Fig. 11) generated via the FLOWR.ROOT model with water molecules in the environment?
 
 
 ## Relevant concepts
@@ -72,22 +103,24 @@ For example, if two poses of the same ligand receive CNNscores of 0.8 and 0.3, G
 
 ### Topological polar surface area (TPSA)
 
-TPSA estimates the area associated with a molecule's polar atoms, in Å². RDKit calculates it from the 2D bonding pattern by adding a contribution for each polar atom according to its chemical environment. Supplementary Fig. 5 uses TPSA to compare ligand polarity across datasets. [Ertl et al., fragment-based polar surface area](https://pubmed.ncbi.nlm.nih.gov/11020286/).
+TPSA estimates the area associated with a molecule's polar atoms, in squared Å. RDKit calculates it from the 2D bonding pattern by adding a contribution for each polar atom according to its chemical environment. Supplementary Fig. 5 uses TPSA to compare ligand polarity across datasets. [Ertl et al., fragment-based polar surface area](https://pubmed.ncbi.nlm.nih.gov/11020286/).
 
-For example, ethanol ($\mathrm{CH_3CH_2OH}$) has one hydroxyl group and a TPSA of about 20 Å². Ethylene glycol ($\mathrm{HOCH_2CH_2OH}$) has two hydroxyl groups in similar environments, so their contributions add to about 40 Å².
+For example, ethanol ($\mathrm{CH_3CH_2OH}$) has one hydroxyl group and a TPSA of about 20 squared Å. Ethylene glycol ($\mathrm{HOCH_2CH_2OH}$) has two hydroxyl groups in similar environments, so their contributions add to about 40 squared Å.
 
 ### LoRA overfitting in Supplementary Fig. 8
 
-The overlap shows that finetuning brought the generated ligands closer to Project-1 chemistry. Both learning the project’s chemistry and copying training compounds could produce similar curves. Panel a compares predicted $pIC_{50}$ values for generated ligands with experimental values for the test compounds. Even if the two distributions matched exactly, a model could still assign the highest potency to the wrong compounds. [Supplementary Fig. 8, p. 16](../annotated/2026-cremer-flowr-roots-sup-mat-an.pdf#page=16).
+Overfitting can occur during LoRA finetuning. LoRA freezes the original weights, but its trainable low-rank updates can still learn patterns peculiar to a small project dataset, such as a chance association between a substituent and measured potency that disappears in new compounds.
 
-Two checks address different aspects of overfitting. To test potency prediction, compare predictions with measurements for the same held-out compounds, preferably from a later project stage or a different chemical series. To test whether the generator copies training examples, compare each generated structure with its closest training ligand and count exact matches and close analogues. [LoRA overfitting and validation](flowr-root.md#lora-overfitting-and-validation).
+It is not clear whether LoRA caused the Project-1 ligand generator to overfit. Supplementary Fig. 8 shows that its outputs resemble the project compounds in potency and chemical properties. To determine this, one would need to know how often generated ligands duplicate or closely resemble individual training compounds.
 
-### Solvent-exposed amino groups in Hsp90
-
-An amino group ($-\mathrm{NH_2}$) can donate a hydrogen bond to water ($\mathrm{H_2O}$). At the solvent-facing edge of the Hsp90 pocket, it can remain hydrated when the ligand binds. If buried, it may lose favorable contacts with water and would need a suitably placed protein or water atom to replace them. The benefit therefore depends on which contacts change between the free and bound ligand. [Molecular interactions and solvation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2905122/).
-
-For example, Supplementary Fig. 11b shows a dashed hydrogen bond between a ligand amino group and an oxygen of Asp93. This illustrates how the group can also contact the protein directly. The authors describe amino substitution as favorable in this series, but the two ligands differ at several positions, so the figure alone cannot quantify the amino group’s contribution to affinity. [Supplementary Fig. 11, pp. 18–19](../annotated/2026-cremer-flowr-roots-sup-mat-an.pdf#page=19).
+For potency prediction, there is direct evidence of generalization within Project-1. On 100 randomly held-out complexes, finetuning improved $R^2$ from $-1.58$ to $0.73$. The predictor therefore learned something that transferred to unseen project compounds.
 
 ### Aliphatic rings
 
 Also known as an alicyclic ring is a closed ring which is not aromatic; since their carbons are mostly $sp^3$-hybridized, these are usually non-planar.
+
+## Follow-ups
+
+1. Review LoRA overfitting in Project-1. Does the paper compare generated ligands with their nearest training compounds to check for memorization beyond the distribution overlap in Supplementary Fig. 8?
+2. Revisit amino substitution in Hsp90 (Supplementary Fig. 11b–c). What is the influence of amino groups ($-\mathrm{NH_2}$) in the binder's affinity?
+3. How was the binder in Fig. 11 (panel e) generated? Were explicit water molecules ($\mathrm{H_2O}$) introduced?

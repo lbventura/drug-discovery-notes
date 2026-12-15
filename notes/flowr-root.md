@@ -377,6 +377,9 @@ Preference-based alignment finetunes a generator using pairs of preferred and le
 
 FLOWR.ROOT lists direct preference alignment as future work, distinct from its demonstrated LoRA finetuning and inference-time importance sampling. [FLOWR.ROOT, Overview](https://arxiv.org/html/2510.02578v6).
 
+In direct preference alignment, the ranking itself supplies the training signal. For example, if ligand A scores better than ligand B in the same pocket, DrugFlow rewards a model update that favors A over B more strongly than the original model did. [Schneuing et al., supplementary ref. 66, Eq. (5)](https://openreview.net/pdf?id=g3VCIM94ke#page=5).
+
+
 ### Importance-sampling guidance
 
 Importance-sampling guidance steers the generation process toward desired properties while keeping the trained model weights fixed. In FLOWR.ROOT the predicted $pIC_{50}$ was used to favor promising ligands during generation:
