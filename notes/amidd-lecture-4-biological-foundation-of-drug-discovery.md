@@ -282,6 +282,16 @@ Compound libraries have been assembled to contain small molecular weight molecul
 
 It is critically important to **initiate a drug discovery programme with a small simple molecule as lead optimization then increases potency and selectivity**. Note, however, that the latter typically involves an increase in molecular weight which in turn can lead to safety and tolerability issues.
 
+All three MAGL inhibitors from Lecture 9 meet the four Lipinski limits. The [RDKit notebook](../notebooks/magl-lipinski.ipynb) calculates $\log P$ for the neutral molecules. Slide 18 reports measured $\log D$ at pH 7.4, which includes all ionization states at that pH.
+
+| Compound | Mass (Da) | Calculated $\log P$ | Donors | N + O (Lipinski) | Acceptors (RDKit) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hit 7a ($\mathrm{C_{21}H_{22}N_2O_3}$) | 350.42 | 3.11 | 1 | 5 | 3 |
+| Lead 7c ($\mathrm{C_{22}H_{21}F_3N_2O_3}$) | 418.42 | 4.13 | 1 | 5 | 3 |
+| In vivo candidate 7o ($\mathrm{C_{21}H_{26}F_3N_3O_3}$) | 425.45 | 2.67 | 1 | 6 | 3 |
+
+Lipinski approximates the acceptor count by adding all nitrogen and oxygen atoms. In these molecules, each nitrogen shares its lone pair with an adjacent carbonyl through resonance. The extra nitrogen in the urea linkage ($-\mathrm{N{-}C(=O){-}N}-$) of 7o therefore raises the N + O count to six while the same three oxygens accept hydrogen bonds in all three compounds. The single $\mathrm{N{-}H}$ group in each molecule is the donor. [IUPAC, Rule of Five](https://goldbook.iupac.org/terms/view/11507)
+
 There are several steps for reducing, confirming and clustering the prospective candidates:
 
 1. Compounds that are known by the library curators to be frequent hitters in HTS campaigns need to be removed from further consideration,
