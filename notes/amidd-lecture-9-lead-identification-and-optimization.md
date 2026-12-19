@@ -74,9 +74,9 @@ See the relevant concepts in the "Notes" section below.
 
 ### Panel b: Distribution and clearance
 
-[missing formula: Volume of distribution at steady state] the apparent volument required to contain the total amount of drug in the body at the concentration measured in the plasma. A high $V_{ss}$ generally indicates that a substantial fraction of the compound distributes into the tissues.
+$V_{ss}=\dfrac{A_{\text{body,ss}}}{C_{\text{plasma,ss}}}$ is the apparent volume required to contain the total amount of drug in the body at the concentration measured in the plasma. A high $V_{ss}$ generally indicates that a substantial fraction of the compound distributes into the tissues.
 
-[missing formula: Plasma clearance] The equivalent volume of plasma from which the organism removes the drug per unit of time. This also defines the elimination half-time in a one-compartment model, [$t_{1/2}$ formula] 
+$CL_p=\dfrac{\text{Rate of drug elimination}}{C_{\text{plasma}}}$ is the equivalent volume of plasma from which the organism removes the drug per unit of time. This also defines the elimination half-time in a one-compartment model, $t_{1/2}=\dfrac{\ln(2)\,V_{ss}}{CL_p}$.
 See also microsomal clearance below for a related concept.
 
 ### Panel c: Intravenous administration
@@ -96,6 +96,144 @@ The ratio of oral and IV systemic exposures (each divided by its respective dosa
 ## Compound 7a shows reasonable target engament
 
 A drug with a plasma half-life of approximately 3h can sustain substantial target inhibition for longer than that provided that its initial concentration is high relative to its potency.
+
+## Biomarker study confirms a brain-specific anti-inflammatory effect
+
+### Experimental setup
+
+Lipopolysaccharide (LPS), a component of the outer membrane of Gram-negative bacteria was used to trigger an immune response and induce inflammation.
+
+The experiment was split into five groups:
+
+| Label | LPS dose | 7o dose | Relevance |
+|---|---:|---:|---|
+| Vehicle | 0 mg/kg | 0 mg/kg | Negative control. Establish baseline inflammation. |
+| 0 | 5 mg/kg | 0 mg/kg | Positive control. Establish inflammation induced by LPS. |
+| 3 | 5 mg/kg | 3 mg/kg | Evaluate a low dose of 7o. |
+| 10 | 5 mg/kg | 10 mg/kg | Evaluate an intermediate dose of 7o. |
+| 30 | 5 mg/kg | 30 mg/kg | Evaluate a high dose of 7o. |
+
+
+Six hours after administration, tissue samples were collected and measured the expression of two genes associated with inflammation using droplet digital quantitative reverse transcription PCR (dd-qRT-PCR).
+
+### Gene biomarkers
+
+Two biomarkers were used to quantify the inflammatory response.
+
+| Gene | Encoded protein | Relationship with inflammation |
+|---|---|---|
+| Lcn2 | Lipocalin-2 | An inflammation-associated protein whose expression increases during immune activation and neuroinflammation. |
+| Il1b | Interleukin-1 beta | A pro-inflammatory cytokine that promotes and amplifies immune responses. |
+
+When inflammation occurs, cells increase the transcription of these genes, producing more messenger RNA (mRNA), which also leads to protein translation. Quantifying the amount of mRNA corresponding to each gene gives an insight of how strongly the inflammatory response has activated its expression.
+
+### Fold change
+
+This measures how many times larger or smaller a quantity is relative to a reference value. In this experiment, the reference is the vehicle group for the corresponding gene and tissue.
+
+$$
+\text{Fold change}
+=
+\frac{\text{Normalized gene expression in experimental group}}
+{\text{Normalized gene expression in vehicle group}}
+$$
+
+In an hypothetical example:
+
+| Group | Normalized mRNA abundance | Fold change |
+|---|---:|---:|
+| Vehicle | 10 | 1 |
+| LPS + 0 mg/kg | 1,800 | 180 |
+| LPS + 3 mg/kg | 1,100 | 110 |
+| LPS + 10 mg/kg | 700 | 70 |
+| LPS + 30 mg/kg | 600 | 60 |
+
+A fold change of 180 then means that Lcn2 expression is 180 times higher than its baseline value [Gene expression and fold change calculation](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229287/).
+
+### Comparing the different biomarkers
+
+| Treatment | Lcn2 brain | Il1b brain | Il1b liver | Lcn2 liver |
+|---|---:|---:|---:|---:|
+| Vehicle | 1 | 1 | 1 | 1 |
+| LPS + 0 mg/kg | 180 | 210 | 105 | 10 |
+| LPS + 3 mg/kg | 110 | 85 | 145 | 14 |
+| LPS + 10 mg/kg | 70 | 30 | 110 | 10 |
+| LPS + 30 mg/kg | 60 | 30 | 90 | 9 |
+
+#### Charts 1 and 2 — Brain
+
+LPS induces a substantial increase in the expression of both inflammatory biomarkers. As the administered dose of 7o increases, their expression decreases. The reduction relative to the LPS-only group, $\frac{E_{\mathrm{LPS}}-E_{\mathrm{LPS+7o}}}{E_{\mathrm{LPS}}}\times100$ at 30 mg/kg is for
+
+- Lcn2 expression about 67%.
+- Il1b expression about 86%.
+
+The inflammatory response is substantially attenuated, although expression remains above physiological baseline.
+
+
+#### Charts 3 and 4 — Liver
+
+LPS also induces inflammation in the liver. However, increasing the dose of 7o produces no statistically significant reduction in either inflammatory biomarker.
+
+#### Note: Asterisk and ns meaning
+
+The horizontal brackets identify the groups being statistically compared. The conventional notation is:
+
+| Symbol | Statistical significance |
+|---|---|
+| ns | Not statistically significant |
+| * | $p<0.05$ |
+| ** | $p<0.01$ |
+| *** | $p<0.001$ |
+| **** | $p<0.0001$ |
+
+### 5. MAGL inhibition anf anti-inflammatory effect
+
+MAGL hydrolyzes 2-arachidonoylglycerol (2-AG), producing arachidonic acid (AA) and glycerol.
+
+$$
+\mathrm{C_{23}H_{38}O_4 \text(2-AG) + H_2O}
+\xrightarrow{\mathrm{MAGL}}
+\mathrm{C_{20}H_{32}O_2 (AA) +C_3H_8O_3}
+$$
+
+Arachidonic acid is a precursor of several pro-inflammatory molecules, including prostaglandins. The proposed mechanism is then:
+
+```mermaid
+flowchart TD
+    A["Administration of 7o"] --> B["MAGL inhibition"]
+    B --> C["Reduced hydrolysis of 2-AG"]
+    C --> D["Increased 2-AG concentration"]
+    C --> E["Reduced arachidonic acid production"]
+    E --> F["Reduced production of pro-inflammatory prostaglandins"]
+    F --> G["Attenuated inflammatory signaling"]
+    G --> H["Reduced expression of Lcn2 and Il1b"]
+```
+
+Previous research established that MAGL supplies a major source of arachidonic acid for the synthesis of inflammatory prostaglandins in the brain. Other tissues can rely on different enzymatic pathways, which helps explain why MAGL inhibition can have tissue-dependent effects. [Nomura et al., Science, 2011](https://pubmed.ncbi.nlm.nih.gov/22021672/).
+
+## Workflow in a target-based drug discovery program
+
+1. Build a library of compounds (either small or large molecules, RNA therapeutics, ...)
+2. Screen compounds with (bio)assays to determine potency of a chemical on the relevant entities (proteins, cells, etc...),
+3. Hit identification and clustering
+4. Cycle:
+    1. Use complementary assays, usually more relevant biologically,
+    2. Analyze ligand-target interactions. This might involve generating the co-structure of both protein and hit,
+    3. Drug design - e.g, modify the hit structure to improve potency, solubility, ...,
+    4. Repeat step 1-2 with the potential improved structure, 
+  5. Multi-dimensional optimization: optimize potency, selectivity, safety, bioavailability,
+  6. In vitro, ex vivo and in vivo testing
+  7. Phase 0 or 1 clinical trial
+
+## Different options for determining protein structures
+
+1. X-ray crystallography,
+2. Cryo-electron microscopy,
+3. Nuclear Magnetic Resonance,
+
+### Molecular similarity and similarity measures
+
+### Extended-connectivity fingerprints (ECFPs) and Functional-class fingerprints (FCFPs)
 
 ## Notes
 
@@ -126,7 +264,11 @@ Surface Plasmon resonance is an optical technique used to measure molecular inte
 
 ### $K_d$, $k_{\text{on}}$ and $k_{\text{off}}$
 
- $K_d \equiv k_{\text{off}}/k_{\text{on}}$ is the equilibrium dissociation constant and has units of molar concentration (M). [Codex to fill details]
+ $K_d \equiv k_{\text{off}}/k_{\text{on}}$ is the equilibrium dissociation constant and has units of molar concentration (M). 
+
+For reversible 1:1 binding, $k_{\text{on}}$ ($\mathrm{M^{-1}\,s^{-1}}$) describes how quickly the ligand binds to the protein, and $k_{\text{off}}$ ($\mathrm{s^{-1}}$) describes how quickly the complex dissociates. 
+
+At equilibrium, half the binding sites are occupied when the free ligand concentration equals $K_d$. A lower $K_d$ indicates higher affinity.
 
 ### Microsomal clearance
 
