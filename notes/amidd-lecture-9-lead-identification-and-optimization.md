@@ -227,13 +227,46 @@ Previous research established that MAGL supplies a major source of arachidonic a
 
 ## Different options for determining protein structures
 
-1. X-ray crystallography,
-2. Cryo-electron microscopy,
-3. Nuclear Magnetic Resonance,
+| Method | Obtaining a structure | Usage |
+| --- | --- | --- |
+| X-ray crystallography | A protein crystal diffracts X-rays. Researchers reconstruct an electron density map from the diffraction data and fit an atomic model into it. | To locate a ligand precisely when the protein crystallizes well. The MAGL–7a structure revealed room for a substituent beside the terminal phenyl ring (−C₆H₅). |
+| Single-particle cryo-electron microscopy (cryo-EM) | An electron microscope images many copies of a protein frozen in thin, glass-like ice. Researchers group the images by conformation and combine different views into a 3D map for each state. | For large complexes or membrane proteins that are hard to crystallize. Separate maps can show an ion channel in its open and closed states. |
+| Solution nuclear magnetic resonance (NMR) | Radiofrequency pulses excite atomic nuclei in a magnetic field. The spectra constrain distances and angles, yielding a family of structures consistent with the measurements. | For smaller soluble proteins, especially to study motion in solution or identify residues whose surroundings change when a ligand binds. |
+
+[RCSB PDB guide to experimental methods](https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/methods-for-determining-structure) · [MAGL bound to 7a](https://www.rcsb.org/structure/9F8A)
 
 ### Molecular similarity and similarity measures
 
+
+| Similarity | Comparison | Usage |
+| --- | --- | --- |
+| Chemical properties | Molecular weight, lipophilicity and flexibility. | To find compounds with similar physical properties across different chemical scaffolds. |
+| 2D molecular structure | Atoms, bonds and connected fragments. | To search a large library quickly for close analogues of a hit. |
+| 3D molecular structure | The shapes and positions of chemical groups when candidate conformations are overlaid with a known active conformation. The result depends on the conformations tested. | To find molecules that match a known ligand’s shape and may form the same hydrogen bonds, even if their core structures differ. |
+| Biological activity | Assay results across targets. | To assess selectivity.  |
+| Global similarity | Whole molecules, for example through their complete molecular fingerprints. | To cluster a library by overall structural similarity. |
+| Local similarity | Selected regions of each molecule. | To preserve the groups that contact a binding pocket while allowing the rest of the molecule to vary. |
+
+
+| Measure | Purpose |
+| --- | --- |
+| Manhattan distance | Sum absolute differences. Two one-unit differences count as much as a two-unit difference in one property. |
+| Euclidean distance | Penalize a large mismatch in one property more heavily. In the example above, it favors the two smaller differences. |
+| Cosine similarity | Match relative fragment frequencies. Doubling every fragment count preserves the score. |
+| Tanimoto similarity | Find analogues of an active compound by ranking the fraction of fingerprint features shared out of all features present in either molecule. |
+| Dice similarity | Measure overlap relative to the average number of features per molecule. For binary fingerprints it ranks neighbours exactly as Tanimoto does, on a different scale. |
+| Soergel distance | Use the fraction of unshared features to cluster binary fingerprints when the algorithm requires distances. The closest neighbours are the highest Tanimoto matches. |
+
 ### Extended-connectivity fingerprints (ECFPs) and Functional-class fingerprints (FCFPs)
+
+These grow a radius around each non-hydrogen atom, one bond at a time. At each round, the algorithm hashes the atom and its surroundings into a numerical identifier. A bit records presence, while a count records frequency.
+
+In benzamide (C₆H₅CONH₂) on slide 30, start at ring carbon 1. The first round reaches carbons 2, 6 and 7. The second reaches carbons 3 and 5, oxygen 8 and nitrogen 9. Two rounds correspond to a radius of two bonds, leading to the diameter of four in ECFP4 and FCFP4.
+
+- ECFPs label atoms by properties such as element, charge and number of attached hydrogens. This can be used to find close structural analogues or relate specific substitutions to changes in potency.
+- FCFPs label atoms by roles such as hydrogen-bond donor, acceptor, aromatic atom or halogen. This can be used to search for replacements that preserve the pattern of potential interactions even when atom identities change.
+
+For example, 4-chlorobenzamide (C₇H₆ClNO) and 4-bromobenzamide (C₇H₆BrNO) differ by one halogen. With 2,048-bit RDKit Morgan fingerprints of radius two, their Tanimoto similarity is 0.57 using atom identities and 1.00 using functional classes. The latter assigns chlorine and bromine the same halogen label. [Rogers and Hahn, 2010](https://doi.org/10.1021/ci100050t) · [RDKit Morgan fingerprints](https://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints)
 
 ## Notes
 
