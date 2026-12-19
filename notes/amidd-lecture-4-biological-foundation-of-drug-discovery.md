@@ -272,13 +272,7 @@ See the relevant factors for assay selection in page 6.
 
 Compound libraries have been assembled to contain small molecular weight molecules that obey chemical parameters such that the Lipinski Rule of 5 and often have molecular weights under 400 and logP (a measure of lipophilicity which affects absorption into the body) less than 4. Molecules with these features have been termed "drug-like".
 
-**Lipinski Rule of 5 - set of empirical rules to predict oral bioavailability of a chemical compound.**
-
-1. **Molecular mass** < 500 Da --> Size constraint to avoid low diffusion
-2. **LogP** < 5 --> otherwise the molecule is too hydrophobic; it precipitates out of the aqueous gut into solid aggregates or permanently dissolve into the lipid membrane and not exist in the aqueous blood plasma
-3. **Hydrogen Bond Donors** < 5 (measured as the total number of nitrogen-hydrogen (N-H) and oxygen-hydrogen (O-H) bonds),
-4. **Hydrogen Bond Acceptors** (HBA) < 10 (measured as the total number of nitrogen and oxygen atoms) 
-3. / 4. --> Dissolvation penalty. To enter the lipid membrane, the drug must break the hydrogen bonds of the hydration shell created around the drug by water molecules. Because stripping this hydration shell carries a large enthalpic penalty, if a molecule has too many H-bond donors or acceptors, the thermodynamic energy required to dissolve it exceeds the kinetic thermal energy available; the molecule remains trapped in the aqueous gut.
+Lipinski’s Rule of Five flags oral drug candidates at higher risk of poor absorption when they exceed two or more limits. The limits are 500 Da for molecular mass, 5 for calculated $\log P$, 5 for hydrogen-bond donors and 10 for the total number of nitrogen and oxygen atoms. See [Relevant Concepts](#relevant-concepts) for the reasoning behind these limits and an example from the MAGL inhibitor series.
 
 It is critically important to **initiate a drug discovery programme with a small simple molecule as lead optimization then increases potency and selectivity**. Note, however, that the latter typically involves an increase in molecular weight which in turn can lead to safety and tolerability issues.
 
@@ -331,6 +325,112 @@ For each project 200k to 1M compounds might be screened initially and during the
 **The attrition rate for protein therapeutics is, once the target has been identified, much lower due to less off-target selectivity** (the protein is not likely to match other unwarranted structures) and **prior experience of PK of some proteins.**
 
 Once a candidate is selected, the attrition rate of compounds is also high, with only 1 in 10 candidates reaching the market. Once a candidate reaches the clinical stage, it can become increasingly difficult to kill the project. Carrying out more studies prior to clinical development - such as improved tox screens by using failed drugs to inform the assays - as well as establishing predictive translational models based on a thorough disease understanding and identifying biomarkers may help.
+
+## Relevant Concepts
+
+### Hydrogen-bond donors and acceptors
+
+A hydrogen bond forms when a hydrogen atom covalently bound to an electronegative atom interacts with an available lone pair on another atom.
+
+$$
+\underbrace{\mathrm{D{-}H}}_{\text{Donor}}\cdots\underbrace{\mathrm{A}}_{\text{Acceptor}}
+$$
+
+The hydrogen-bond donor (HBD) supplies the hydrogen atom, which remains bonded to D. The hydrogen-bond acceptor (HBA) supplies the lone pair. A group can play both roles.
+
+| Group or atom | Donor | Acceptor |
+| --- | --- | --- |
+| Alcohol hydroxyl ($-\mathrm{OH}$) | Yes | Yes |
+| Ether oxygen ($\mathrm{C{-}O{-}C}$) | No | Yes |
+| Carbonyl oxygen ($\mathrm{C{=}O}$) | No | Yes |
+| Neutral primary amine ($-\mathrm{NH_2}$) | Yes | Yes |
+| Secondary amide nitrogen ($-\mathrm{C(=O){-}NH}-$) | Yes | No |
+| Protonated primary amine ($-\mathrm{NH_3^+}$) | Yes | No |
+
+The bonding environment determines whether a lone pair is available. In an amide ($-\mathrm{C(=O){-}NH}-$), the nitrogen shares its lone pair with the adjacent carbonyl through resonance. The nitrogen can donate a hydrogen bond through its $\mathrm{N{-}H}$ bond, while the carbonyl oxygen can accept one.
+
+### Binding affinity and selectivity
+
+Hydrogen bonds depend on distance and orientation. A donor on a drug can improve binding affinity if it points toward an acceptor in the target’s binding pocket. If a related protein lacks an acceptor at that position, the same interaction can also improve selectivity.
+
+For example, the central amide carbonyl oxygen ($\mathrm{C{=}O}$) of hit 7a ($\mathrm{C_{21}H_{22}N_2O_3}$) accepts hydrogen bonds from the backbone $\mathrm{N{-}H}$ groups of Ala51 and Met123 in the oxyanion hole of monoacylglycerol lipase (MAGL). One acceptor on the drug forms two hydrogen bonds with the protein. [Kuhn et al. (2024), Figure 3](https://doi.org/10.1021/acs.jmedchem.4c01769)
+
+Before binding, the drug and the protein can each form hydrogen bonds with water ($\mathrm{H_2O}$). Binding may displace some of these molecules. A new hydrogen bond between the drug and the protein can contribute little to affinity if it replaces equally favorable interactions with the solvent. [Nature Communications (2018)](https://www.nature.com/articles/s41467-018-05769-2)
+
+### Why greater polarity can have little effect on aqueous solubility
+
+Consider adding a hydroxyl group ($-\mathrm{OH}$) to a drug molecule. The same group can stabilize two different states.
+
+1. In solution, the hydroxyl group can form hydrogen bonds with water ($\mathrm{H_2O}$). These interactions favor hydration and help keep the drug in solution.
+
+   $$
+   \mathrm{R{-}O{-}H\cdots O(H)_2}
+   $$
+
+2. In the crystal, the hydroxyl group can form hydrogen bonds with a neighboring molecule’s carbonyl oxygen ($\mathrm{C{=}O}$). These interactions stabilize the crystal, so separating a molecule from its neighbors costs more free energy.
+
+   $$
+   \mathrm{R{-}O{-}H\cdots O{=}C(R')R''}
+   $$
+
+Equilibrium solubility depends on how much the new group stabilizes each state. To compare the two effects, we can calculate the standard free energy of dissolution along an imaginary path. Sublimation takes a molecule from the crystal into the gas phase. Hydration transfers it from the gas phase into water ($\mathrm{H_2O}$). Because free energy depends only on the initial and final states, the two steps add up to the free energy change for direct dissolution. [Thermodynamic cycle for aqueous solubility](https://pmc.ncbi.nlm.nih.gov/articles/PMC8190954/)
+
+$$
+\Delta G^\circ_{\mathrm{dissolution}}
+= \underbrace{\Delta G^\circ_{\mathrm{sublimation}}}_{\text{Leaving the crystal}}
++ \underbrace{\Delta G^\circ_{\mathrm{hydration}}}_{\text{Entering water}}
+$$
+
+Consider these hypothetical values for two neutral molecules at the same temperature.
+
+| Standard free energy (kJ/mol) | Original molecule | After adding $-\mathrm{OH}$ |
+| --- | ---: | ---: |
+| Sublimation | +60 | +75 |
+| Hydration | −40 | −55 |
+| Dissolution | +20 | +20 |
+
+Hydration becomes more favorable by 15 kJ/mol, but leaving the crystal costs an additional 15 kJ/mol. The two effects cancel. In a dilute ideal solution, both molecules would have the same equilibrium solubility in mol/L.
+
+If the hydroxyl group stabilizes the crystal more than it stabilizes the dissolved molecule, solubility can decrease. Molecular shape, symmetry and planarity also affect how tightly molecules pack in a crystal. [Datta and Grant (2004)](https://www.nature.com/articles/nrd1280), [Experimental study of hydrogen bonding and crystal packing (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6273816/)
+
+### Passive membrane permeability
+
+For an oral drug to reach the bloodstream by passive diffusion through intestinal cells, it must first dissolve in intestinal fluid and then cross lipid membranes. Hydrogen bonds that help keep a molecule in solution can make membrane entry more difficult.
+
+1. As the molecule enters the membrane, it loses many hydrogen bonds with surrounding water ($\mathrm{H_2O}$). This loss of solvent interactions is called desolvation.
+2. The lipid core offers few hydrogen-bonding partners to replace those interactions. More exposed donors and acceptors can therefore raise the free energy barrier to crossing the membrane and slow passive diffusion.
+3. On leaving the membrane, the molecule forms hydrogen bonds with water ($\mathrm{H_2O}$) again.
+
+A molecule can sometimes fold so that a donor and an acceptor form a hydrogen bond with each other. This intramolecular hydrogen bond can shield both groups from the solvent, lowering the cost of desolvation. Two molecules with the same donor and acceptor counts can therefore differ in permeability. [Nature Communications (2023)](https://www.nature.com/articles/s41467-023-41748-y)
+
+### Why Lipinski’s Rule of Five limits hydrogen bonding
+
+The cost of desolvation helps explain why many exposed polar groups can hinder absorption. The numerical limits come from observations. Lipinski and colleagues examined 2,245 compounds with evidence of clinical use or testing. They chose each limit so that roughly 90% of the compounds fell at or below it. The name comes from the four limits, all multiples of five. [Lipinski et al. (1997)](https://doi.org/10.1016/S0169-409X(96)00423-1)
+
+| Property | Upper limit | Compounds above the limit |
+| --- | ---: | ---: |
+| Molecular mass | 500 Da | 11% |
+| Calculated $\log P$ (lipophilicity) | 5 | 10% |
+| Hydrogen-bond donors ($\mathrm{N{-}H}$ and $\mathrm{O{-}H}$ bonds) | 5 | 8% |
+| Estimated hydrogen-bond acceptors (N + O) | 10 | 12% |
+
+Exceeding two or more limits signals a higher risk of poor absorption or permeability. The counts give a first estimate of how many groups can interact with the solvent. Their strength and exposure depend on the molecule’s structure. [IUPAC, Rule of Five](https://goldbook.iupac.org/terms/view/11507)
+
+### Applying the rule to the MAGL inhibitors
+
+All three inhibitors from the [Lecture 9 notes](amidd-lecture-9-lead-identification-and-optimization.md) meet the four Lipinski limits. The [RDKit notebook](../notebooks/magl-lipinski.ipynb) calculates $\log P$ for the neutral molecules. Slide 18 reports measured $\log D$ at pH 7.4, which includes all ionization states at that pH.
+
+| Compound | Mass (Da) | Calculated $\log P$ | Donors | N + O (Lipinski) | Acceptors (RDKit) | Solubility at pH 6.5 (µg/mL) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hit 7a ($\mathrm{C_{21}H_{22}N_2O_3}$) | 350.42 | 3.11 | 1 | 5 | 3 | 1.1 |
+| Lead 7c ($\mathrm{C_{22}H_{21}F_3N_2O_3}$) | 418.42 | 4.13 | 1 | 5 | 3 | 4.1 |
+| In vivo candidate 7o ($\mathrm{C_{21}H_{26}F_3N_3O_3}$) | 425.45 | 2.67 | 1 | 6 | 3 | 231 |
+
+Lipinski estimated the acceptor count by adding all nitrogen and oxygen atoms. RDKit also accounts for each atom’s bonding environment. In these inhibitors, every nitrogen shares its lone pair with an adjacent carbonyl. The extra nitrogen in the candidate’s urea linkage ($-\mathrm{N{-}C(=O){-}N}-$) therefore raises the N + O count from five to six. All three molecules have one $\mathrm{N{-}H}$ donor and three acceptors, the two carbonyl oxygens ($\mathrm{C{=}O}$) and the ring ether oxygen ($\mathrm{C{-}O{-}C}$).
+
+Despite these identical donor and acceptor counts, the candidate’s measured solubility was about 56 times that of the lead ($231/4.1$). The authors reported lower lipophilicity after changing the ring system and proposed that the three-dimensional shape of some variants exposed their polar groups more effectively to the solvent. [Kuhn et al. (2024), Tables 1–3](https://doi.org/10.1021/acs.jmedchem.4c01769)
+
+During lead optimization, medicinal chemists aim to preserve the hydrogen bonds that contribute to affinity and selectivity while maintaining enough solubility and permeability for the drug to reach its target.
 
 ## Saved link previews
 
