@@ -1,4 +1,4 @@
-# AIMDD Lecture 9: Lead identification and optimization
+# AIMDD Lecture 10: Lead identification and optimization
 
 Frequency distribution of the most common non-covalent interactions observed in protein-ligands extracted from the PDB:
 
